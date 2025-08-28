@@ -1,19 +1,18 @@
 const api = "http://localhost:3000/expense";
 
 const form = document.getElementById("form");
-const name = document.getElementById("name");
+const expenseName = document.getElementById("name");
 const category = document.getElementById("category");
 const amount = document.getElementById("amount");
 const deleteBtn = document.querySelector(".delete-btn");
 const submitBtn = document.querySelector(".submit-btn");
 const list = document.getElementById("list");
 
-// fetch all expenses
+// fetch all expenses from the server
 async function fetchExpenses() {
   try {
     const res = await axios.get(api);
     const expenses = res.data;
-    // console.log(data);
     expenses.forEach(addExpenseToDOM);
     // return data;
   } catch (error) {
@@ -21,8 +20,8 @@ async function fetchExpenses() {
   }
 }
 
+// adding the expense to the DOM
 function addExpenseToDOM(data) {
-  //   const data = fetchExpenses();
   const li = document.createElement("li");
   li.innerHTML = `
     ${data.name} - <span>${data.category}</span> - <span>${data.amount}</span>
@@ -31,12 +30,25 @@ function addExpenseToDOM(data) {
   list.appendChild(li);
 }
 
-function createExpense(e) {
+async function createExpense(e) {
   e.preventDefault();
-  axios.post();
+  try {
+    await axios.post(api, {
+      name: expenseName.value,
+      category: category.value,
+      amount: amount.value * 1,
+    });
+    expenseName.value = "";
+    category.value = "";
+    amount.value = "";
+    init();
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 function init() {
+  list.innerHTML = ""; //clear the list
   fetchExpenses();
 }
 
