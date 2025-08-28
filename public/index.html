@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Expense Tracker</title>
+  </head>
+  <body>
+    <h1>Expense Tracker</h1>
+    <div class="container">
+      <form action="" class="form" id="form">
+        <div class="form-control">
+          <label for="name">Expense:</label>
+          <input type="text" name="name" id="name" />
+        </div>
+        <div class="form-control">
+          <label for="category">Category:</label>
+          <select name="category" id="category">
+            <option value="personal">Personal</option>
+            <option value="food">Food</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="transport">Transport</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <div class="form-control">
+          <label for="amount">Amount:</label>
+          <input type="number" name="amount" id="amount" />
+        </div>
+        <button type="submit" class="submit-btn">Add Expense</button>
+      </form>
+      <h3>History</h3>
+      <ul id="list">
+        <!-- <li class="expense">
+          Flowers - <span>Personal</span> - <span>50</span>
+          <button class="delete-btn">Delete</button>
+        </li> -->
+      </ul>
+    </div>
+  </body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.11.0/axios.min.js"></script>
+  <script src="script.js"></script>
+</html>
