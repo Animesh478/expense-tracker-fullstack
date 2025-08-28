@@ -14,7 +14,6 @@ async function fetchExpenses() {
     const res = await axios.get(api);
     const expenses = res.data;
     expenses.forEach(addExpenseToDOM);
-    // return data;
   } catch (error) {
     console.log(error);
   }
@@ -27,9 +26,11 @@ function addExpenseToDOM(data) {
     ${data.name} - <span>${data.category}</span> - <span>${data.amount}</span>
           <button class="delete-btn">Delete</button>
     `;
+  li.dataset.id = data.id;
   list.appendChild(li);
 }
 
+// create an expense
 async function createExpense(e) {
   e.preventDefault();
   try {
@@ -47,6 +48,20 @@ async function createExpense(e) {
   }
 }
 
+// delete an expense
+async function deleteExpense(e) {
+  try {
+    if (e.target.classList.contains("delete-btn")) {
+      // checking if the target is the delete button
+      const id = e.target.parentElement.dataset.id * 1; // extracting the dataset id from the parent li item of the delete button
+      await axios.delete(`${api}/${id}`);
+      init();
+    }
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
 function init() {
   list.innerHTML = ""; //clear the list
   fetchExpenses();
@@ -54,3 +69,4 @@ function init() {
 
 init();
 form.addEventListener("submit", createExpense);
+list.addEventListener("click", deleteExpense);

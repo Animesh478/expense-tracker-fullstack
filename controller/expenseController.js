@@ -25,7 +25,8 @@ const deleteExpense = async (req, res) => {
     if (!expense) {
       return res.status(404).json({ message: "Expense not found" });
     }
-    await expense.destroy();
+    const deletedExpense = await expense.destroy();
+    res.status(200).json(deletedExpense);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
